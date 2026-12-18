@@ -1,0 +1,14 @@
+volunteer_id,name,roles,available_from,available_to
+v01,Maya Chen,Check-in|Shift lead,12:00,16:00
+v02,Morgan Roy,Shift lead,08:00,12:00
+v03,Alex Nguyen,Check-in,08:30,12:00
+v04,Sam Patel,Check-in,08:30,14:00
+v05,Nora Martin,Check-in,12:00,16:00
+v06,Jordan Taylor,Setup,08:00,12:00
+v07,Avery Wilson,Setup|Floor support,08:00,12:30
+v08,Jamie Lee,Floor support,09:00,15:00
+v09,Robin Clarke,Floor support,09:00,16:00
+v10,Casey Scott,Floor support,12:00,16:00
+v11,Noah Tremblay,Check-in|Floor support,08:30,16:00
+v12,Charlie Kim,Setup|Floor support,08:00,16:00
+v06,Jordan Taylor,Setup,15:00,16:00

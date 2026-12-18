@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShiftRoster | Volunteer scheduling</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner"><a href="/">ShiftRoster</a><span>Volunteer operations</span></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Volunteer roster</h1><p>Build a one-day schedule and fill gaps when someone is unavailable.</p></div>
+      <button class="button quiet" id="demo" type="button">Load sample event</button>
+    </div>
+    <div class="workspace">
+      <aside aria-label="Roster controls">
+        <section class="panel controls" aria-labelledby="data-title">
+          <h2 id="data-title">Event data</h2>
+          <p class="muted" id="source">Loading sample event…</p>
+          <label for="volunteers">Volunteer availability</label>
+          <input id="volunteers" type="file" accept=".csv,text/csv">
+          <a class="sample" href="/demo/volunteers.csv" download="volunteers.csv">Sample volunteers CSV</a>
+          <label for="shifts">Shift requirements</label>
+          <input id="shifts" type="file" accept=".csv,text/csv">
+          <a class="sample" href="/demo/shifts.csv" download="shifts.csv">Sample shifts CSV</a>
+          <button class="button primary" type="button" id="build">Generate baseline</button>
+        </section>
+        <section class="panel controls" aria-labelledby="repair-title">
+          <h2 id="repair-title">Absence &amp; coverage</h2>
+          <label for="absent">Unavailable for the day</label>
+          <select id="absent" disabled><option value="">Select a volunteer</option></select>
+          <button class="button secondary" type="button" id="repair" disabled>Find coverage</button>
+          <p class="small muted" id="absences" hidden></p>
+          <button class="text-button" type="button" id="reset" hidden>Restore baseline</button>
+        </section>
+      </aside>
+      <section class="panel results" aria-labelledby="roster-title">
+        <div class="results-head">
+          <div><h2 id="roster-title">Shift schedule</h2><p class="muted" id="status" role="status">Preparing the schedule…</p></div>
+          <button class="button quiet" type="button" id="export" disabled>Export CSV</button>
+        </div>
+        <p class="error" role="alert" id="error" hidden></p>
+        <dl class="metrics" id="metrics" hidden>
+          <div><dt>Slots filled</dt><dd id="filled"></dd></div>
+          <div><dt>Open slots</dt><dd id="open"></dd></div>
+          <div><dt>Original assignments changed</dt><dd id="changed"></dd></div>
+        </dl>
+        <div class="table-wrap" id="schedule" hidden>
+          <table aria-label="Volunteer shift schedule">
+            <thead><tr><th scope="col">Time</th><th scope="col">Role</th><th scope="col">Assigned volunteers</th><th scope="col">Coverage</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

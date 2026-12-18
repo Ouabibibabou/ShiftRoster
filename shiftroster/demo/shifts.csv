@@ -1,0 +1,9 @@
+shift_id,role,start,end,required
+setup,Setup,08:00,09:00,2
+lead-am,Shift lead,08:30,12:00,1
+check-am,Check-in,09:00,12:00,2
+floor-am,Floor support,09:00,12:00,2
+lead-pm,Shift lead,12:00,16:00,1
+check-pm,Check-in,12:00,15:00,2
+floor-pm,Floor support,12:00,15:00,2
+close,Setup,15:00,16:00,1
